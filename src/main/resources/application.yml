@@ -1,3 +1,7 @@
 spring:
   application:
     name: bookmarks-api
+  jpa:
+    hibernate:
+      # Flyway owns the tables. Hibernate only checks that the entities match them.
+      ddl-auto: validate
