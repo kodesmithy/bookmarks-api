@@ -1,4 +1,4 @@
-package io.github.kodesmithy.bookmarks;
+package io.github.kodesmithy.bookmarks.controller;
 
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
@@ -9,6 +9,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import io.github.kodesmithy.bookmarks.model.Bookmark;
+import io.github.kodesmithy.bookmarks.service.BookmarkService;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;

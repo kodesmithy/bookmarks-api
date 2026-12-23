@@ -1,4 +1,4 @@
-package io.github.kodesmithy.bookmarks;
+package io.github.kodesmithy.bookmarks.exception;
 
 import java.util.Map;
 import java.util.TreeMap;

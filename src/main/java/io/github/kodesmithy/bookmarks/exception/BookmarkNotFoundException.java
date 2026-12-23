@@ -1,4 +1,4 @@
-package io.github.kodesmithy.bookmarks;
+package io.github.kodesmithy.bookmarks.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;

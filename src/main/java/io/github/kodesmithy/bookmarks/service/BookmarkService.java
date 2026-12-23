@@ -1,5 +1,7 @@
-package io.github.kodesmithy.bookmarks;
+package io.github.kodesmithy.bookmarks.service;
 
+import io.github.kodesmithy.bookmarks.model.Bookmark;
+import io.github.kodesmithy.bookmarks.repository.BookmarkRepository;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

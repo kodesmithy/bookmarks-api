@@ -1,4 +1,4 @@
-package io.github.kodesmithy.bookmarks;
+package io.github.kodesmithy.bookmarks.validation;
 
 import jakarta.validation.Constraint;
 import jakarta.validation.Payload;

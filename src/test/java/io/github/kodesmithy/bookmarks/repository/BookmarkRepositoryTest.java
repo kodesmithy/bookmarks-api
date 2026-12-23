@@ -1,7 +1,8 @@
-package io.github.kodesmithy.bookmarks;
+package io.github.kodesmithy.bookmarks.repository;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import io.github.kodesmithy.bookmarks.model.Bookmark;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

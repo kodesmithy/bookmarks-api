@@ -1,5 +1,6 @@
-package io.github.kodesmithy.bookmarks;
+package io.github.kodesmithy.bookmarks.dto;
 
+import io.github.kodesmithy.bookmarks.validation.HttpUrl;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 

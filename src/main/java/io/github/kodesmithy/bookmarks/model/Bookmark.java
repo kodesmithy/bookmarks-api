@@ -1,4 +1,4 @@
-package io.github.kodesmithy.bookmarks;
+package io.github.kodesmithy.bookmarks.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

@@ -1,5 +1,10 @@
-package io.github.kodesmithy.bookmarks;
+package io.github.kodesmithy.bookmarks.controller;
 
+import io.github.kodesmithy.bookmarks.dto.BookmarkResponse;
+import io.github.kodesmithy.bookmarks.dto.CreateBookmarkRequest;
+import io.github.kodesmithy.bookmarks.exception.BookmarkNotFoundException;
+import io.github.kodesmithy.bookmarks.model.Bookmark;
+import io.github.kodesmithy.bookmarks.service.BookmarkService;
 import jakarta.validation.Valid;
 import java.net.URI;
 import lombok.RequiredArgsConstructor;
