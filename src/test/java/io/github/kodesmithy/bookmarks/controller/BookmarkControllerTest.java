@@ -2,6 +2,7 @@ package io.github.kodesmithy.bookmarks.controller;
 
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -11,6 +12,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import io.github.kodesmithy.bookmarks.model.Bookmark;
 import io.github.kodesmithy.bookmarks.service.BookmarkService;
+import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -67,6 +69,36 @@ class BookmarkControllerTest {
         .perform(get("/bookmarks/99"))
         .andExpect(status().isNotFound())
         .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
+        .andExpect(jsonPath("$.detail").value("No bookmark with id 99"));
+  }
+
+  @Test
+  void listReturnsTheBookmarksInTheOrderGiven() throws Exception {
+    List<Bookmark> bookmarks = List.of(bookmark(2L), bookmark(1L));
+    when(service.findAll()).thenReturn(bookmarks);
+
+    mockMvc
+        .perform(get("/bookmarks"))
+        .andExpect(status().isOk())
+        .andExpect(jsonPath("$.length()").value(2))
+        .andExpect(jsonPath("$[0].id").value(2))
+        .andExpect(jsonPath("$[1].id").value(1));
+  }
+
+  @Test
+  void deleteReturns204() throws Exception {
+    when(service.delete(42L)).thenReturn(true);
+
+    mockMvc.perform(delete("/bookmarks/42")).andExpect(status().isNoContent());
+  }
+
+  @Test
+  void deleteReturns404ForAnUnknownId() throws Exception {
+    when(service.delete(99L)).thenReturn(false);
+
+    mockMvc
+        .perform(delete("/bookmarks/99"))
+        .andExpect(status().isNotFound())
         .andExpect(jsonPath("$.detail").value("No bookmark with id 99"));
   }
 
