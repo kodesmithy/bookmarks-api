@@ -1,0 +1,12 @@
+package io.github.kodesmithy.bookmarks;
+
+import java.time.Instant;
+
+/** The JSON the API returns, kept separate from the database entity. */
+public record BookmarkResponse(Long id, String url, String title, Instant createdAt) {
+
+  static BookmarkResponse from(Bookmark bookmark) {
+    return new BookmarkResponse(
+        bookmark.getId(), bookmark.getUrl(), bookmark.getTitle(), bookmark.getCreatedAt());
+  }
+}
