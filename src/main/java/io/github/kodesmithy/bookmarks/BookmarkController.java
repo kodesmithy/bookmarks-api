@@ -1,5 +1,6 @@
 package io.github.kodesmithy.bookmarks;
 
+import jakarta.validation.Valid;
 import java.net.URI;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -19,7 +20,8 @@ public class BookmarkController {
   private final BookmarkService service;
 
   @PostMapping
-  public ResponseEntity<BookmarkResponse> create(@RequestBody CreateBookmarkRequest request) {
+  public ResponseEntity<BookmarkResponse> create(
+      @Valid @RequestBody CreateBookmarkRequest request) {
     Bookmark bookmark = service.create(request.url(), request.title());
     URI location =
         ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").build(bookmark.getId());
@@ -27,8 +29,10 @@ public class BookmarkController {
   }
 
   @GetMapping("/{id}")
-  public ResponseEntity<BookmarkResponse> get(@PathVariable Long id) {
-    // An empty Optional becomes a 404.
-    return ResponseEntity.of(service.findById(id).map(BookmarkResponse::from));
+  public BookmarkResponse get(@PathVariable Long id) {
+    return service
+        .findById(id)
+        .map(BookmarkResponse::from)
+        .orElseThrow(() -> new BookmarkNotFoundException(id));
   }
 }

@@ -1,14 +1,18 @@
 package io.github.kodesmithy.bookmarks;
 
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
@@ -57,7 +61,36 @@ class BookmarkControllerTest {
   void getReturns404ForAnUnknownId() throws Exception {
     when(service.findById(99L)).thenReturn(Optional.empty());
 
-    mockMvc.perform(get("/bookmarks/99")).andExpect(status().isNotFound());
+    mockMvc
+        .perform(get("/bookmarks/99"))
+        .andExpect(status().isNotFound())
+        .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
+        .andExpect(jsonPath("$.detail").value("No bookmark with id 99"));
+  }
+
+  @ParameterizedTest
+  @ValueSource(
+      strings = {"example.com", "ftp://example.com", "http://", "https://exa mple.com", "  "})
+  void createRejectsABadUrl(String url) throws Exception {
+    expectInvalidField("url", "{\"url\": \"%s\", \"title\": \"Example\"}".formatted(url));
+  }
+
+  @Test
+  void createRejectsMissingAndTooLongValues() throws Exception {
+    expectInvalidField("url", "{\"title\": \"Example\"}");
+    expectInvalidField("title", "{\"url\": \"https://example.com\"}");
+    expectInvalidField(
+        "title",
+        "{\"url\": \"https://example.com\", \"title\": \"%s\"}".formatted("a".repeat(256)));
+  }
+
+  private void expectInvalidField(String field, String json) throws Exception {
+    mockMvc
+        .perform(post("/bookmarks").contentType(MediaType.APPLICATION_JSON).content(json))
+        .andExpect(status().isBadRequest())
+        .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
+        .andExpect(jsonPath("$.errors." + field).exists());
+    verifyNoInteractions(service);
   }
 
   /** The database normally assigns the id, so the test has to set it itself. */

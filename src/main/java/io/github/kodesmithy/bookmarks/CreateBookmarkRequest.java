@@ -1,4 +1,8 @@
 package io.github.kodesmithy.bookmarks;
 
-/** The JSON a client sends to create a bookmark. */
-public record CreateBookmarkRequest(String url, String title) {}
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+/** The JSON a client sends to create a bookmark. The size limits match the database columns. */
+public record CreateBookmarkRequest(
+    @NotBlank @Size(max = 2048) @HttpUrl String url, @NotBlank @Size(max = 255) String title) {}
